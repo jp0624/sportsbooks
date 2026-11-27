@@ -12,11 +12,13 @@ npm test
 npm run lint
 ```
 
-Deploy with Vercel's Next.js preset. No API keys or backend required.
+Deploy with Vercel's Next.js preset. The default board reads upcoming games and posted pregame prices from ESPN's scoreboard, with bookmaker attribution. It checks the selected league every minute while visible. ESPN may list only one bookmaker or omit prices. Feed outages and empty boards are shown explicitly.
+
+For broader bookmaker coverage, set the server-side `ODDS_API_KEY` on Vercel and redeploy. This selects The Odds API v4 (US region, moneyline, spreads and totals). Requests consume provider quota. The endpoint allows shared caching for 60 seconds per league. Quotes are grouped by event, market and exact line.
 
 ## Calculator
 
-All displayed prices are editable examples, not live quotes. Compare moneyline, half-point spread/puck-line, and half-point totals across bookmakers. Decimal and American formats are supported. Best prices are selected per outcome; the allocated stake is rounded to cents and the minimum gross payout is computed from those rounded stakes. The net result subtracts the total stake. A non-positive edge is shown explicitly.
+In Manual calculator mode, all displayed prices are editable examples, not live quotes. Compare moneyline, half-point spread/puck-line, and half-point totals across bookmakers. Decimal and American formats are supported. Best prices are selected per outcome; the allocated stake is rounded to cents and the minimum gross payout is computed from those rounded stakes. The net result subtracts the total stake. A non-positive edge is shown explicitly.
 
 Only two exhaustive outcomes with matching event, line, and settlement rules are supported. Whole-point lines (possible pushes), fees, limits, and changing odds are not modelled. Sport/team changes relabel the hypothetical scenario, not fetch new prices. Changes to prices last for the current session; Reset prices restores the examples. No bets are placed.
 

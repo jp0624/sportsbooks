@@ -40,7 +40,7 @@ export default function SportsHero() {
           <h1 className="text-5xl font-semibold tracking-[-.055em] sm:text-7xl">Find your edge<span className="text-[#14aff1]">.</span></h1>
           <p className="mt-5 max-w-lg text-sm leading-7 text-[#d2dce5]">One workspace to compare odds, balance stakes, and understand the numbers behind every outcome.</p>
         </div>
-        <div className="flex items-center gap-2 self-start border border-white/30 bg-black/25 px-4 py-3 text-xs text-[#d2dce5] md:self-auto"><span className="h-2 w-2 bg-[#ffbe11]" />Sample data · editable prices</div>
+        <div className="flex items-center gap-2 self-start border border-white/30 bg-black/25 px-4 py-3 text-xs text-[#d2dce5] md:self-auto"><span className="h-2 w-2 bg-[#ffbe11]" />NHL · NBA · NFL · MLB</div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/20 pt-5">
         <p className="text-xs text-[#d2dce5]"><span className="mr-3 font-semibold text-[#14aff1]">{scenes[active][1]}</span>{scenes[active][2]}<span className="ml-3 text-[#b8c2ce]">0{active+1} / 08</span></p>
