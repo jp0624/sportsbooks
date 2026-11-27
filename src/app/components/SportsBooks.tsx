@@ -12,7 +12,6 @@ import {
   Sun,
   Trash2,
 } from "lucide-react";
-import LiveBoard from "./LiveBoard";
 import SportsHero from "./SportsHero";
 import FixturePicker from "./FixturePicker";
 import type {League,Fixture} from "@/lib/fixtures";
@@ -68,7 +67,6 @@ const money = (n: number) =>
 const field =
   "w-full border bg-background px-3 py-3 text-sm font-medium";
 export default function Calculator() {
-  const [live, setLive] = useState(true);
   const [dark, setDark] = useState(true),
     [sport, setSport] = useState("NHL"),
     [pair, setPair] = useState(["Toronto Maple Leafs", "Montréal Canadiens"]);
@@ -182,10 +180,6 @@ export default function Calculator() {
         id="workspace"
         className="mx-auto max-w-[1440px] px-5 py-8 sm:px-9 sm:py-12"
       >
-        <div className="mb-5 flex gap-2" role="group" aria-label="Data source">
-          {["Live odds", "Manual calculator"].map((label, i) => <button key={label} aria-pressed={live === (i === 0)} onClick={() => setLive(i === 0)} className={`border px-4 py-2 text-sm ${live === (i === 0) ? "bg-accent text-accent-foreground" : "bg-card"}`}>{label}</button>)}
-        </div>
-        {live ? <LiveBoard/> : <>
         <FixturePicker onSelect={selectFixture}/>
         <section
           aria-label="Market setup"
@@ -566,7 +560,6 @@ export default function Calculator() {
             </div>
           ))}
         </section>
-        </>}
         <footer className="mt-10 flex flex-wrap justify-between gap-3 border-t pt-6 text-[11px] text-muted">
           <span>SportsBooks / An independent odds workspace</span>
           <span>
